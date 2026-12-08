@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>ANT 研究站首页样稿</title>
+<style>
+  :root { color-scheme: light dark; background: light-dark(#efede7, #1b1e1a); }
+  body { margin: 0; }
+  main { max-width: 900px; margin: clamp(0px, 3vw, 28px) auto; }
+</style>
+</head>
+<body>
+<main>
+<div id="ant-home-preview" lang="zh-CN">
+  <style>
+    #ant-home-preview {
+      color-scheme: light dark;
+      --ant-paper: light-dark(#f7f4ed, #232722);
+      --ant-pane: light-dark(#fffdf8, #2a3029);
+      --ant-ink: light-dark(#202a23, #f4f2e9);
+      --ant-subtle: light-dark(#4f5b50, #c8cdc3);
+      --ant-rule: light-dark(#dcded2, #50584d);
+      --ant-accent: light-dark(#28563d, #c2e4b8);
+      --ant-focus: light-dark(#e1ecdf, #344735);
+      background: var(--ant-paper);
+      color: var(--ant-ink);
+      font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: clamp(16px, 4vw, 34px);
+    }
+    #ant-home-preview * { box-sizing: border-box; }
+    #ant-home-preview [hidden] { display: none !important; }
+    #ant-home-preview h2, #ant-home-preview h3, #ant-home-preview p { margin: 0; }
+    #ant-home-preview .ant-kicker, #ant-home-preview .ant-meta {
+      font-size: 13px;
+      color: var(--ant-subtle);
+    }
+    #ant-home-preview .ant-heading {
+      font-family: Georgia, 'Songti SC', serif;
+      margin: 5px 0 2px;
+      font-size: clamp(33px, 6vw, 51px);
+      line-height: 1.1;
+      letter-spacing: -.045em;
+      font-weight: 500;
+    }
+    #ant-home-preview .ant-prices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin: 21px 0 9px;
+      border-block: 1px solid var(--ant-rule);
+    }
+    #ant-home-preview .ant-prices > div { padding: 12px 10px 12px 0; }
+    #ant-home-preview .ant-prices > div + div {
+      padding-left: 14px;
+      border-inline-start: 1px solid var(--ant-rule);
+    }
+    #ant-home-preview .ant-number {
+      display: block;
+      font-size: clamp(22px, 4vw, 33px);
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    #ant-home-preview a { color: var(--ant-accent); text-underline-offset: .15em; }
+    #ant-home-preview .ant-nav { display: flex; flex-wrap: wrap; gap: 5px; margin: 19px 0 11px; }
+    #ant-home-preview button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ant-ink);
+      font: inherit;
+      min-height: 40px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    #ant-home-preview button:hover, #ant-home-preview button[aria-pressed="true"] {
+      background: var(--ant-focus);
+      color: var(--ant-accent);
+    }
+    #ant-home-preview .ant-panel {
+      background: var(--ant-pane);
+      border: 1px solid var(--ant-rule);
+      border-radius: 10px;
+      padding: clamp(12px, 3vw, 20px);
+      overflow-wrap: anywhere;
+    }
+    #ant-home-preview .ant-panel h3 { font-size: 19px; line-height: 1.35; margin-bottom: 5px; }
+    #ant-home-preview .ant-panel p + p { margin-top: 8px; }
+    #ant-home-preview .ant-panel ul { padding-left: 1.35em; margin-bottom: 0; }
+    #ant-home-preview .ant-panel li + li { margin-top: 5px; }
+    #ant-home-preview details { margin-top: 12px; border-top: 1px solid var(--ant-rule); }
+    #ant-home-preview summary { color: var(--ant-accent); padding-block: 10px 4px; }
+    #ant-home-preview .ant-sources { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 8px; }
+    @media (pointer: coarse) {
+      #ant-home-preview button { min-height: 44px; }
+      #ant-home-preview summary { min-height: 44px; }
+    }
+  </style>
+  <header>
+    <p class="ant-kicker">中文研究站 · 首页样稿</p>
+    <h2 class="ant-heading">Anthropic</h2>
+    <p class="ant-meta">NASDAQ: ANT · 2026 年 11 月 19 日上市</p>
+  </header>
+
+  <div class="ant-prices" aria-label="上市时的两个价格">
+    <div><span class="ant-meta">发行价</span><span class="ant-number">$83.00</span></div>
+    <div><span class="ant-meta">首日开盘价</span><span class="ant-number">$111.50</span></div>
+  </div>
+
+  <nav class="ant-nav" aria-label="研究栏目">
+    <button type="button" aria-pressed="false" aria-controls="ant-preview-prices">股价</button>
+    <button type="button" aria-pressed="false" aria-controls="ant-preview-financials">看财报</button>
+    <button type="button" aria-pressed="true" aria-controls="ant-preview-sales">谁卖了</button>
+    <button type="button" aria-pressed="false" aria-controls="ant-preview-threads">大家在聊什么</button>
+  </nav>
+
+  <section id="ant-preview-prices" class="ant-panel" hidden>
+    <h3>上市首日</h3>
+    <p>以每股 83 美元发行，首次交易以 111.50 美元开盘。</p>
+    <p><a href="https://www.nasdaq.com/market-activity/stocks/ant" target="_blank" rel="noopener noreferrer">到 Nasdaq 查看行情</a></p>
+  </section>
+  <section id="ant-preview-financials" class="ant-panel" hidden>
+    <h3>2026 年第三季度</h3>
+    <p>公司披露收入 <strong>169.56 亿美元</strong>，算力与基础设施费用 <strong>98.63 亿美元</strong>，约占收入 58%。</p>
+    <p><a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">查看招股书财务数据</a></p>
+  </section>
+  <section id="ant-preview-sales" class="ant-panel">
+    <h3>两位联合创始人在 IPO 中售股</h3>
+    <p class="ant-meta">11 月 20 日出售 · 11 月 23 日申报</p>
+    <ul>
+      <li><strong>Dario Amodei</strong> 出售 3,378,378 股</li>
+      <li><strong>Daniela Amodei</strong> 出售 3,378,378 股</li>
+    </ul>
+    <details>
+      <summary>看成交金额和申报原文</summary>
+      <p>按各自申报的 83 美元计算，每人约 2.804 亿美元。两份申报也分别列出了用于抵税的股份。</p>
+      <div class="ant-sources">
+        <a href="https://www.sec.gov/Archives/edgar/data/2130357/000215794726000004/xslF345X06/form4-11232026_101129.xml" target="_blank" rel="noopener noreferrer">Dario 的申报</a>
+        <a href="https://www.sec.gov/Archives/edgar/data/2130357/000215812026000003/xslF345X06/form4-11232026_101148.xml" target="_blank" rel="noopener noreferrer">Daniela 的申报</a>
+      </div>
+    </details>
+  </section>
+  <section id="ant-preview-threads" class="ant-panel" hidden>
+    <h3>围绕上市的讨论</h3>
+    <ul>
+      <li><a href="https://www.reddit.com/r/ClaudeAI/comments/1xzxxiq/anthropic_starts_trading_today_as_ant_as_a_claude/" target="_blank" rel="noopener noreferrer">Reddit · 上市后，Claude 用户期待什么变化？</a></li>
+      <li><a href="https://news.ycombinator.com/item?id=50562528" target="_blank" rel="noopener noreferrer">Hacker News · Anthropic 的上市估值</a></li>
+    </ul>
+  </section>
+</div>
+<script>
+  (() => {
+    const root = document.getElementById('ant-home-preview');
+    const buttons = [...root.querySelectorAll('.ant-nav button')];
+    const panels = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((item, position) => {
+          const selected = index === position;
+          item.setAttribute('aria-pressed', String(selected));
+          panels[position].hidden = !selected;
+        });
+      });
+    });
+  })();
+</script>
+</main>
+</body>
+</html>

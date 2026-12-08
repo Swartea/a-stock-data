@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f6f7" />
+    <title>ANT 每日观察 · 市场与公司动态</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="ANT 每日观察首页"
+        ><span class="mark">A</span><span>ANT 研究</span></a
+      >
+      <div class="top-meta"><span>每日追踪</span><span class="date" id="today">—</span></div>
+    </header>
+    <main id="top">
+      <section class="intro">
+        <div>
+          <h1>ANT <span>每日观察</span></h1>
+          <p class="dek">Anthropic · NASDAQ: ANT</p>
+        </div>
+        <button id="refresh" class="refresh" type="button">读取最新快照</button>
+      </section>
+      <div class="statusline">
+        <span id="fetch-status" role="status">正在读取本地数据…</span
+        ><span class="updated">本地快照（北京时间） <b id="generated">等待首次同步</b></span>
+      </div>
+      <section class="market card" aria-labelledby="market-title">
+        <div class="section-head">
+          <div>
+            <h2 id="market-title">ANT 价格走势</h2>
+          </div>
+          <span class="period-tag">日线 · NASDAQ</span>
+        </div>
+        <div class="chart-frame">
+          <div class="chart-note">
+            <span class="chart-symbol">ANT <small>NASDAQ</small></span
+            ><span>行情由 TradingView 提供，数据可能延迟。</span>
+          </div>
+          <div class="tradingview-widget-container">
+            <div id="tradingview_chart" class="tradingview-widget-container__widget"></div>
+            <div class="chart-fallback" id="chart-fallback">
+              <div>
+                <strong>图表加载中或暂不可用</strong>
+                <p>外部行情受网络与供应商可用性影响。</p>
+              </div>
+              <a
+                href="https://www.tradingview.com/symbols/NASDAQ-ANT/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >TradingView 行情</a
+              ><a
+                href="https://stockanalysis.com/stocks/ant/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Stock Analysis 行情</a
+              >
+            </div>
+            <div class="tradingview-attribution">
+              <a
+                href="https://www.tradingview.com/symbols/NASDAQ-ANT/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >TradingView · NASDAQ:ANT</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="ipo-reference">
+          <span class="ref-dot"></span
+          ><span><b>$83</b> · IPO 定价参考（固定历史价格，非当前股价）</span>
+        </div>
+      </section>
+      <section class="grid-two">
+        <article class="card data-card">
+          <div class="section-head">
+            <div>
+              <h2>最新披露</h2>
+            </div>
+            <span class="count" id="filing-count">0</span>
+          </div>
+          <p class="section-desc">SEC 文件 · 按提交时间排列</p>
+          <div id="filings" class="empty-state">
+            暂无已确认的最新文件。连接快照后，此处会显示文件标题与原始披露链接。
+          </div>
+        </article>
+        <article class="card data-card">
+          <div class="section-head">
+            <div>
+              <h2>关键指标</h2>
+            </div>
+            <span class="count" id="financial-count">0</span>
+          </div>
+          <p class="section-desc">保留原始单位与报告期间</p>
+          <div id="financials" class="empty-state">
+            暂无已确认的财务指标。不会以估算值填补空缺。
+          </div>
+        </article>
+      </section>
+      <section class="grid-two lower-grid">
+        <article class="card data-card">
+          <div class="section-head">
+            <div>
+              <h2>内部人与持股申报</h2>
+            </div>
+            <span class="count" id="ownership-count">0</span>
+          </div>
+          <p class="section-desc">区分已发生交易、税务扣缴、拟议出售与招股书计划</p>
+          <div class="filters" role="group" aria-label="筛选持股申报">
+            <button class="filter active" data-filter="all" type="button">全部</button
+            ><button class="filter" data-filter="actual" type="button">已发生</button
+            ><button class="filter" data-filter="intent" type="button">拟议 / 计划</button>
+          </div>
+          <div id="ownership" class="empty-state">暂无已确认的持有人申报。</div>
+        </article>
+        <article class="card data-card">
+          <div class="section-head">
+            <div>
+              <h2>社区讨论</h2>
+            </div>
+            <span class="community-state" id="community-state">待同步</span>
+          </div>
+          <p class="section-desc">Hacker News · 与 ANT 相关的公开讨论</p>
+          <div id="community" class="empty-state">暂无可验证的社区条目。</div>
+          <div class="source-foot" id="community-meta">社区源状态将在同步后显示。</div>
+        </article>
+      </section>
+      <footer><span>披露与交易记录可点开原文</span><span>页面每分钟读取一次本地快照</span></footer>
+    </main>
+  </body>
+</html>
